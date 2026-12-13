@@ -105,6 +105,7 @@ def _ts(ts_file: str, note: str = "", env_unset: tuple[str, ...] = ()) -> Provid
 # Declarative registry. Order is stable — the post cites providers in this order.
 PROVIDERS: list[Provider] = [
     _py("sandboxes.e2b_hello", "E2B Firecracker microVM, `pip install e2b`"),
+    _py("sandboxes.bead_hello", "bead Linux sandbox, `pip install e2b`"),
     _py("sandboxes.daytona_hello", "Daytona Cloud, `pip install daytona`"),
     _py("sandboxes.modal_hello", "Modal gVisor sandbox, `pip install modal`"),
     _py("sandboxes.runloop_hello", "Runloop devbox, `pip install runloop-api-client`"),

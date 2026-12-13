@@ -52,6 +52,22 @@ def check_e2b() -> None:
         sb.kill()
 
 
+def check_bead() -> None:
+    key = os.environ.get("BEAD_API_KEY")
+    if not key:
+        raise RuntimeError("BEAD_API_KEY not set")
+    if os.environ.get("E2B_SANDBOX_URL") is not None:
+        raise RuntimeError("E2B_SANDBOX_URL must be unset when using bead")
+    from e2b import Sandbox  # type: ignore[import-not-found]
+
+    Sandbox.list(
+        api_key=key,
+        domain="bead.run",
+        api_url="https://api.bead.run",
+        debug=False,
+    ).next_items()
+
+
 def check_daytona() -> None:
     if not os.environ.get("DAYTONA_API_KEY"):
         raise RuntimeError("DAYTONA_API_KEY not set")
@@ -123,6 +139,7 @@ def check_vercel() -> None:
 
 CHECKS = {
     "e2b": check_e2b,
+    "bead": check_bead,
     "daytona": check_daytona,
     "modal": check_modal,
     "runloop": check_runloop,
